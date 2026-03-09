@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Animacji</title>
+    <style>
+        body { background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        h1 { color: white; margin-bottom: 30px; }
+        .tabs { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .tab-button {
+            padding: 15px 30px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: background 0.3s;
+            border: 2px solid transparent;
+        }
+        .tab-button:hover { background: #555; border-color: red; }
+    </style>
+</head>
+<body>
+    <h1>Wybierz kierunek deszczu:</h1>
+    <div class="tabs">
+        <a href="gora.html" class="tab-button">W górę</a>
+        <a href="dol.html" class="tab-button">W dół</a>
+        <a href="lewo.html" class="tab-button">W lewo</a>
+        <a href="prawo.html" class="tab-button">W prawo</a>
+        <a href="elipsa.html" class="tab-button">Łuk (Elipsa)</a>
+        <a href="elipsaLD.html" class="tab-button">ŁukLD (Elipsa)</a>
+	<a href="elipsaLG.html" class="tab-button">ŁukLG (Elipsa)</a>
+	<a href="elipsaPD.html" class="tab-button">ŁukPD (Elipsa)</a>
+	<a href="elipsaPG.html" class="tab-button">ŁukPG (Elipsa)</a>
+	
+    </div>
+</body>
+</html>

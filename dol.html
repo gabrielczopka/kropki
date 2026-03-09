@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kropki Canvas</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; font-family: sans-serif; }
+        .controls {
+            position: absolute; top: 20px; left: 20px; z-index: 10;
+            background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="controls">
+    <label>Prędkość spadania:</label><br>
+    <input type="range" id="speedInput" min="0" max="50" value="10">
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const speedInput = document.getElementById('speedInput');
+
+    let width, height;
+    let translateY = 0; // To odpowiada za ruch w dół
+    const spacing = 60; // Odstęp między kropkami
+
+    function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw() {
+        // Czyścimy ekran
+        ctx.clearRect(0, 0, width, height);
+        
+        ctx.save();
+
+        // LOGIKA: Prędkość zależna od suwaka
+        // Zmieniamy wartość translateY, co przesuwa cały "deszcz" w dół
+        translateY += parseFloat(speedInput.value) * 0.1;
+        
+        // Resetujemy przesunięcie, gdy przekroczy odstęp (spacing), 
+        // aby animacja była zapętlona i nieskończona
+        if (translateY >= spacing) {
+            translateY = 0;
+        }
+
+        // Rysujemy siatkę kropek
+        ctx.fillStyle = "white";
+        // Rysujemy z zapasem (od -spacing), żeby nie było widać "wskakiwania" kropek u góry
+        for (let x = 0; x < width; x += spacing) {
+            for (let y = -spacing; y < height + spacing; y += spacing) {
+                ctx.beginPath();
+                ctx.arc(x, y + translateY, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        ctx.restore();
+
+        // Czerwona kropka na środku (stała)
+        ctx.save();
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "red";
+        ctx.fillStyle = "red";
+        ctx.beginPath();
+        ctx.arc(width / 2, height / 2, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Wywołanie kolejnej klatki
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+</script>
+
+</body>
+</html>

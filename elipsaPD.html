@@ -1,0 +1,83 @@
+<div class="controls">
+  <input type="range" id="speedRange" min="1" max="100" value="20">
+  <span style="color:white">Prędkość</span>
+</div>
+<canvas id="canvas"></canvas>
+<div class="red-dot"></div>
+
+<style>
+  body { margin: 0; background: #000; overflow: hidden; font-family: sans-serif; }
+  canvas { display: block; }
+  .controls { position: absolute; top: 20px; left: 20px; z-index: 20; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px; }
+  .red-dot {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 12px; height: 12px;
+    background: red; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px red;
+    z-index: 10;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const speedInput = document.getElementById('speedRange');
+
+  let width, height, dots = [];
+  let angle = 0;
+
+  function init() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    dots = [];
+    const gridRows = 60;
+    const gridCols = 60;
+
+    // Generujemy kropki RAZ z losowymi odstępami
+    for (let i = -gridRows; i < gridRows; i++) {
+      for (let j = -gridCols; j < gridCols; j++) {
+        dots.push({
+          // i/j to baza, a Math.random() dodaje losowy odstep 40-70
+          x: i * (Math.random() * 1 + 50),
+          y: j * (Math.random() * 1 + 50)
+        });
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, width, height);
+    
+    const pivotX = width * 1.5;
+    const pivotY = height * -0.5;
+
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(angle);
+
+    ctx.fillStyle = 'white';
+    // Rysujemy kropki z wcześniej przygotowanej listy
+    dots.forEach(dot => {
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    
+    ctx.restore();
+
+    // Prędkość zależna od suwaka
+    angle -= parseFloat(speedInput.value) * 0.0001;
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  draw();
+</script>
